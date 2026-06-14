@@ -1,3 +1,4 @@
+from openai.types.beta.realtime import conversation_item_input_audio_transcription_completed_event
 from langchain_openai import ChatOpenAI
 from state import CodeBuilderState
 from memory import save_to_chroma, search_memory
@@ -206,11 +207,20 @@ TEST_CASES: [list 3 test cases]"""
             owner = line.replace("OWNER:", "").strip().lower()
         if line.startswith("BUGS:") and "NONE" not in line:
             bugs = line.replace("BUGS:", "").strip()
-    
-    if revision_count >= 2: 
-        verdict = "PASS"
-        bugs = None
-        owner = None
+
+
+
+    if revision_count >= 2 and verdict == "FAIL":
+        return {
+            "test_cases": content,
+            "bugs_found": bugs,
+            "bug_owner": owner,
+            "current_stage": "escalated",
+            "revision_count": revision_count + 1,
+            "status": "escalated",
+            "escalation_flag": True,
+            "escalation_note": f"Bug could not be resolved after {revision_count} attempts. Last known bug: {bugs}. Owner: {owner}."
+        }
 
     if verdict == "PASS":
         next_stage = "tests_passed"

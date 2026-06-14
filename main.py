@@ -34,7 +34,9 @@ def run_code_builder(feature_request: str):
         "current_stage": "start",
         "revision_count": 0,
         "status": "in_progress",
-        "routing_table": None
+        "routing_table": None,
+        "escalation_flag": None,
+        "escalation_note": None,
     }
 
     print("\n=== Code Builder System Starting ===\n")
@@ -53,7 +55,13 @@ def run_code_builder(feature_request: str):
     print("\n=== TEST CASES ===")
     print(result["test_cases"])
     
+
     print("\n=== STATUS:", result["status"], "===")
+    
+    if result.get("escalation_flag"):
+        print("\n=== ESCALATION ALERT ===")
+        print(result["escalation_note"])
+        print("========================\n")
 
     save_memory(result.get("reasoning_log"))
     save_to_chroma(result.get("reasoning_log"))

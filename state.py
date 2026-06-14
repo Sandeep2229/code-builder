@@ -3,7 +3,6 @@ from typing_extensions import TypedDict
 
 class CodeBuilderState(TypedDict):
 
-    reasoning_log: Optional[list] = None
     # The original feature request
     feature_request: str
 
@@ -20,12 +19,16 @@ class CodeBuilderState(TypedDict):
     test_cases: Optional[str]
     bugs_found: Optional[str]
     bug_owner: Optional[str]
+
+    # Memory and reasoning
     reasoning_log: Optional[list]
 
+    # Escalation
+    escalation_flag: Optional[bool]
+    escalation_note: Optional[str]
 
     # System tracking
     current_stage: str
     revision_count: int
     status: str
     routing_table: Optional[dict]
-
