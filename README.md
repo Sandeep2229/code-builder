@@ -21,6 +21,14 @@ When a bug is returned to an agent, it does not fix it blindly. It first calls a
 - Semantic memory: past reasoning stored in ChromaDB with vector embeddings, agents query similar past mistakes before attempting fixes
 - Escalation system: if a bug cannot be resolved after 2 attempts, the system stops, writes a detailed escalation note to the blackboard with the bug description and owner, and flags it for a human developer instead of silently shipping broken code
 
+## Agent-to-Agent Messaging
+Agents communicate directly with each other on top of the blackboard when they need specific information.
+
+- Backend runs before frontend so the API contract is defined first
+- Frontend agent directly asks the backend agent for exact endpoint URLs, HTTP methods, and request body format before writing any code
+- Tester agent directly asks the bug owner if a bug is fixable before deciding to escalate
+- This eliminates guessing between agents and mirrors how real engineering teams coordinate
+
 ## How to Run
 1. Clone the repo
 2. Create a virtual environment and activate it
