@@ -207,7 +207,7 @@ TEST_CASES: [list 3 test cases]"""
         verdict = "PASS"
         bugs = None
         owner = None
-    
+
     if verdict == "PASS":
         next_stage = "tests_passed"
     elif owner == "backend":

@@ -1,8 +1,23 @@
 import os
+import json
 from dotenv import load_dotenv
 from graph import build_graph
 
 load_dotenv()
+
+def load_memory():
+    try:
+        with open("agent_memory.json", "r") as f:
+            return json.load(f)
+    except FileNotFoundError:
+        return []
+
+def save_memory(reasoning_log):
+    if reasoning_log:
+        existing = load_memory()
+        combined = existing + reasoning_log
+        with open("agent_memory.json", "w") as f:
+            json.dump(combined, f, indent=2)
 
 def run_code_builder(feature_request: str):
     graph = build_graph()
@@ -14,6 +29,7 @@ def run_code_builder(feature_request: str):
         "backend_code": None,
         "test_cases": None,
         "bugs_found": None,
+        "reasoning_log": load_memory(),
         "current_stage": "start",
         "revision_count": 0,
         "status": "in_progress",
@@ -37,6 +53,8 @@ def run_code_builder(feature_request: str):
     print(result["test_cases"])
     
     print("\n=== STATUS:", result["status"], "===")
+
+    save_memory(result.get("reasoning_log"))
 
 if __name__ == "__main__":
     run_code_builder(
