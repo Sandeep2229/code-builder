@@ -18,6 +18,7 @@ Four agents coordinate through a shared blackboard with no central orchestrator.
 ## Self-Healing Agents
 When a bug is returned to an agent, it does not fix it blindly. It first calls a reflect function that asks three questions: why did this bug happen, what assumption was wrong, and what will I do differently. The reasoning is written to the blackboard as a structured log with the agent name, revision number, and reasoning text. The agent then uses that reasoning in its next prompt before writing the fix. This prevents the same mistake from being repeated across revision cycles. The reasoning log is invisible to the end user but fully visible in LangSmith traces.
 - Persistent memory: reasoning log saved to agent_memory.json after every run and loaded at startup so the agent never repeats a mistake across sessions
+- Semantic memory: past reasoning stored in ChromaDB with vector embeddings, agents query similar past mistakes before attempting fixes
 
 ## How to Run
 1. Clone the repo
