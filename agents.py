@@ -2,6 +2,7 @@ from openai.types.beta.realtime import conversation_item_input_audio_transcripti
 from langchain_openai import ChatOpenAI
 from state import CodeBuilderState
 from memory import save_to_chroma, search_memory
+from messenger import frontend_asks_backend, tester_asks_owner
 
 
 llm = ChatOpenAI(model="gpt-4o-mini", temperature=0.7)
@@ -107,11 +108,25 @@ Your reasoning about why this bug happened:
 Use that reasoning to fix the bugs and return the complete updated HTML, CSS, and JavaScript code."""
     else:
         reasoning_log = state.get("reasoning_log") or []
+        backend_code = state.get("backend_code")
+        
+        if backend_code:
+            api_clarification = frontend_asks_backend(state, backend_code)
+            print(f"\n--- [frontend_agent] ASKING BACKEND ---")
+            print(api_clarification)
+            print("---------------------------------------\n")
+        else:
+            api_clarification = "No backend code available yet."
+
         prompt = f"""You are a senior frontend engineer.
 
 Design spec: {design}
 
+Backend API clarification (direct from backend agent):
+{api_clarification}
+
 Write complete HTML, CSS, and JavaScript code that implements this design.
+Make sure your API calls match the backend endpoints exactly.
 Be specific and write real working code."""
     
     response = llm.invoke(prompt)
@@ -211,6 +226,12 @@ TEST_CASES: [list 3 test cases]"""
 
 
     if revision_count >= 2 and verdict == "FAIL":
+        owner_code = state.get("frontend_code") if owner == "frontend" else state.get("backend_code")
+        fixability = tester_asks_owner(bugs, owner, owner_code)
+        print(f"\n--- [tester_agent] ASKING {owner} IF BUG IS FIXABLE ---")
+        print(fixability)
+        print("-------------------------------------------------------\n")
+        
         return {
             "test_cases": content,
             "bugs_found": bugs,
@@ -219,7 +240,7 @@ TEST_CASES: [list 3 test cases]"""
             "revision_count": revision_count + 1,
             "status": "escalated",
             "escalation_flag": True,
-            "escalation_note": f"Bug could not be resolved after {revision_count} attempts. Last known bug: {bugs}. Owner: {owner}."
+            "escalation_note": f"Bug could not be resolved after {revision_count} attempts. Last known bug: {bugs}. Owner: {owner}. Agent response: {fixability}"
         }
 
     if verdict == "PASS":

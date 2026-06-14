@@ -26,6 +26,8 @@ class CodeBuilderState(TypedDict):
     # Escalation
     escalation_flag: Optional[bool]
     escalation_note: Optional[str]
+    message_inbox: Optional[dict]
+
 
     # System tracking
     current_stage: str

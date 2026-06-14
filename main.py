@@ -37,6 +37,7 @@ def run_code_builder(feature_request: str):
         "routing_table": None,
         "escalation_flag": None,
         "escalation_note": None,
+        "message_inbox": None,
     }
 
     print("\n=== Code Builder System Starting ===\n")

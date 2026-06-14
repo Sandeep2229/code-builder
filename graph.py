@@ -3,9 +3,9 @@ from state import CodeBuilderState
 from agents import uiux_agent, frontend_agent, backend_agent, tester_agent
 
 DEFAULT_ROUTING_TABLE = {
-    "design_complete": "frontend",
-    "frontend_complete": "backend",
-    "backend_complete": "tester",
+    "design_complete": "backend",
+    "backend_complete": "frontend",
+    "frontend_complete": "tester",
     "tests_passed": END,
     "frontend_bugs_found": "frontend",
     "backend_bugs_found": "backend",
