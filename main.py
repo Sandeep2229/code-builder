@@ -1,5 +1,6 @@
 import os
 import json
+from memory import save_to_chroma
 from dotenv import load_dotenv
 from graph import build_graph
 
@@ -55,6 +56,7 @@ def run_code_builder(feature_request: str):
     print("\n=== STATUS:", result["status"], "===")
 
     save_memory(result.get("reasoning_log"))
+    save_to_chroma(result.get("reasoning_log"))
 
 if __name__ == "__main__":
     run_code_builder(

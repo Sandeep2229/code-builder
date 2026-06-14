@@ -1,5 +1,6 @@
 from langchain_openai import ChatOpenAI
 from state import CodeBuilderState
+from memory import save_to_chroma, search_memory
 
 
 llm = ChatOpenAI(model="gpt-4o-mini", temperature=0.7)
@@ -8,6 +9,9 @@ def reflect(state: CodeBuilderState, agent_name: str) -> list:
     bugs = state.get("bugs_found")
     revision = state.get("revision_count", 0)
     previous_log = state.get("reasoning_log") or []
+    past_memories = search_memory(bugs, agent_name)
+    if past_memories:
+        previous_log = [{"agent": agent_name, "revision": 0, "reasoning": m} for m in past_memories] + previous_log
 
     response = llm.invoke(
         f"""You are a self-reflective AI agent named {agent_name}.
