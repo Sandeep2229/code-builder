@@ -2,9 +2,9 @@ import os
 import json
 from memory import save_to_chroma
 from dotenv import load_dotenv
-from graph import build_graph
-
 load_dotenv()
+
+from graph import build_graph
 
 def load_memory():
     try:

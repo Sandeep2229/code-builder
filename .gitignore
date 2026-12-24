@@ -1,2 +1,5 @@
 .env
 __pycache__/
+.venv/
+agent_memory.json
+chroma_memory/

@@ -1,0 +1,6 @@
+langgraph
+langchain-openai
+langsmith
+python-dotenv
+chromadb
+typing-extensions

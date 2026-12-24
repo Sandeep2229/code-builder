@@ -1,4 +1,3 @@
-from openai.types.beta.realtime import conversation_item_input_audio_transcription_completed_event
 from langchain_openai import ChatOpenAI
 from state import CodeBuilderState
 from memory import save_to_chroma, search_memory
