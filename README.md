@@ -25,3 +25,10 @@ python main.py
 ```
 
 The first run may download a Chroma embedding model. The application stores past feedback in `agent_memory.json` and `chroma_memory/` locally. See [memory storage](memory.py) and the [API map](API_MAP.md).
+
+## Architecture at a glance
+
+```mermaid
+flowchart TD
+    A["Submit a feature request"] --> B["Coordinate agents through shared state"] --> C["Route review feedback"]
+```
